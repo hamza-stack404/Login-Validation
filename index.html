@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Access Badge — Login</title>
+
+<!-- Tailwind CSS v4 (browser CDN build) -->
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style type="text/tailwindcss">
+  @theme {
+    --color-slate-950: #101923;
+    --color-slate-900: #17222F;
+    --color-slate-800: #24333E;
+
+    --color-card-50: #F7F5EE;
+    --color-card-100: #EFEBDD;
+
+    --color-emerald-500: #1F8A63;
+    --color-emerald-600: #17714F;
+
+    --color-coral-500: #C24B3F;
+    --color-coral-600: #A43B31;
+
+    --font-heading: "Manrope", sans-serif;
+    --font-mono: "IBM Plex Mono", monospace;
+  }
+</style>
+
+<style>
+  body {
+    background-color: #101923;
+    background-image:
+      radial-gradient(circle at 15% 10%, rgba(31,138,99,0.10), transparent 35%),
+      radial-gradient(circle at 90% 85%, rgba(31,138,99,0.06), transparent 40%);
+  }
+
+  /* Perforated divider like a badge stub */
+  .perforation {
+    position: relative;
+    border-top: 2px dashed rgba(16,25,35,0.15);
+  }
+  .perforation::before,
+  .perforation::after {
+    content: "";
+    position: absolute;
+    top: -10px;
+    width: 20px;
+    height: 20px;
+    background: #101923;
+    border-radius: 9999px;
+  }
+  .perforation::before { left: -10px; }
+  .perforation::after { right: -10px; }
+
+  .badge-lanyard {
+    background: repeating-linear-gradient(135deg, #1F8A63 0 10px, #17714F 10px 20px);
+  }
+
+  input:focus-visible, button:focus-visible {
+    outline: 2px solid #1F8A63;
+    outline-offset: 2px;
+  }
+
+  .field-error {
+    display: none;
+  }
+  .field-error.is-visible {
+    display: block;
+  }
+
+  #success-banner {
+    display: none;
+  }
+  #success-banner.is-visible {
+    display: flex;
+  }
+
+  .input-invalid {
+    border-color: #C24B3F !important;
+  }
+</style>
+</head>
+
+<body class="min-h-screen flex items-center justify-center p-6 font-heading">
+
+  <main class="w-full max-w-sm">
+
+    <!-- Lanyard strip -->
+    <div class="badge-lanyard h-3 w-24 mx-auto rounded-t-md"></div>
+
+    <div class="bg-card-50 rounded-2xl rounded-t-none shadow-[0_30px_70px_rgba(0,0,0,0.5)] overflow-hidden">
+
+      <!-- Badge header -->
+      <div class="px-7 pt-7 pb-6 text-center">
+        <div class="w-16 h-16 mx-auto rounded-full bg-slate-900 flex items-center justify-center mb-3">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" class="w-7 h-7">
+            <path d="M12 12c2.2 0 4-1.8 4-4s-1.8-4-4-4-4 1.8-4 4 1.8 4 4 4Z" stroke="#F7F5EE" stroke-width="1.6"/>
+            <path d="M4 20c1.2-3.6 4.2-6 8-6s6.8 2.4 8 6" stroke="#F7F5EE" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <p class="text-slate-900 text-[11px] tracking-[0.25em] uppercase font-semibold">Access Badge</p>
+        <h1 class="font-heading text-xl text-slate-900 font-bold mt-0.5">Sign In</h1>
+      </div>
+
+      <div class="perforation mx-7"></div>
+
+      <!-- Form -->
+      <form id="login-form" novalidate class="px-7 pt-7 pb-8">
+
+        <!-- Username / Email -->
+        <div class="mb-4">
+          <label for="username-input" class="block text-xs uppercase tracking-wide text-slate-800/70 mb-1.5">
+             Email
+          </label>
+          <input
+            type="text"
+            id="username-input"
+            placeholder="jane.doe@email.com"
+            class="w-full bg-white border border-slate-900/15 rounded-lg px-3.5 py-2.5 font-mono text-sm text-slate-900 placeholder:text-slate-900/30 focus:border-emerald-500 outline-none transition-colors"
+          />
+          <p id="username-error" class="field-error text-coral-600 text-xs mt-1.5"></p>
+        </div>
+
+        <!-- Password -->
+        <div class="mb-2">
+          <label for="password-input" class="block text-xs uppercase tracking-wide text-slate-800/70 mb-1.5">
+            Password
+          </label>
+          <div class="relative">
+            <input
+              type="password"
+              id="password-input"
+              placeholder="••••••••"
+              class="w-full bg-white border border-slate-900/15 rounded-lg px-3.5 py-2.5 pr-10 font-mono text-sm text-slate-900 placeholder:text-slate-900/30 focus:border-emerald-500 outline-none transition-colors"
+            />
+            <button
+              type="button"
+              id="toggle-password"
+              aria-label="Show password"
+              class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-900/40 hover:text-slate-900 transition-colors"
+            >
+              <svg id="eye-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" class="w-5 h-5">
+                <path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z" stroke="currentColor" stroke-width="1.6"/>
+                <circle cx="12" cy="12" r="2.6" stroke="currentColor" stroke-width="1.6"/>
+              </svg>
+            </button>
+          </div>
+          <p id="password-error" class="field-error text-coral-600 text-xs mt-1.5"></p>
+        </div>
+
+        <!-- Remember me -->
+        <label class="flex items-center gap-2 mt-4 mb-6 cursor-pointer select-none">
+          <input type="checkbox" id="remember-checkbox" class="w-4 h-4 accent-emerald-600" />
+          <span class="text-xs text-slate-800/70">Remember this device</span>
+        </label>
+
+        <button
+          type="submit"
+          id="submit-btn"
+          class="w-full bg-slate-950 hover:bg-slate-900 text-card-50 font-heading font-semibold text-sm tracking-wide py-3 rounded-lg transition-colors"
+        >
+          Verify Identity
+        </button>
+
+        <!-- Success banner, hidden by default -->
+        <div id="success-banner" class="mt-4 items-center gap-2 bg-emerald-500/10 border border-emerald-500/30 rounded-lg px-3.5 py-2.5">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" class="w-5 h-5 shrink-0">
+            <circle cx="12" cy="12" r="10" stroke="#1F8A63" stroke-width="1.6"/>
+            <path d="M8 12.5l2.5 2.5L16 9.5" stroke="#1F8A63" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="text-emerald-600 text-sm font-medium">Access granted — welcome back.</span>
+        </div>
+
+      </form>
+    </div>
+
+    <p class="text-center text-card-100/40 text-xs mt-5 font-heading tracking-wide">
+      Wire up the validation with your JavaScript.
+    </p>
+  </main>
+
+
+<script src="app.js"></script>
+</body>
+</html>
